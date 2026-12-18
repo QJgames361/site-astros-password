@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Astro's Password</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&family=Barlow:wght@500&display=swap" rel="stylesheet">
+
+  <style>
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: 'Barlow', sans-serif;
+      background: #001a66;
+      color: #fff;
+    }
+
+    /* ---------- TELA INICIAL ---------- */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 0 clamp(20px, 6vw, 80px);
+      overflow: hidden;
+      background: url('https://static.vecteezy.com/ti/vetor-gratis/p1/4736739-abstract-blue-background-vector-design-banner-pattern-background-template-adequado-para-varios-background-design-template-banner-poster-apresentacao-etc-vetor.jpg')center / cover no-repeat;
+    }
+
+    /* filtro leve por cima da imagem */
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0, 10, 50, 0.25), rgba(0, 10, 50, 0.55));
+    }
+
+    .conteudo {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* selinhos arredondados */
+    .selos {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .selo {
+      padding: 6px 16px;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      font-size: 15px;
+    }
+
+    /* letreiro */
+    .letreiro {
+      margin: 0;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800;
+      font-size: clamp(56px, 11vw, 100px);
+      line-height: 0.95;
+      text-transform: uppercase;
+    }
+
+    .letreiro span {
+      color: #6ec1ff; /* palavra destacada */
+    }
+
+    /* ---------- SEÇÕES DE BAIXO ---------- */
+    .bloco {
+      padding: 80px clamp(20px, 6vw, 80px);
+      text-align: center;
+    }
+    .gerador label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 16px;
+}
+
+.gerador label:has(input[type="checkbox"]) {
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+}
+
+.gerador input[type="range"] {
+  width: 100%;
+  accent-color: #6ec1ff;
+}
+.gerador button {
+  padding: 14px;
+  border: none;
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+}
+    /* só o botão Generate */
+#gerar {
+  background: #6ec1ff;
+  color: #001a66;
+  font-size: 20px;
+}
+
+/* só o botão Copy */
+#copiar {
+  background: #0f03fc;
+  color: #6ec1ff;
+  font-size: 20px;
+}
+    #senha {
+  padding: 22px;      /* altura do campo */
+  font-size: 14px;    /* tamanho da letra */
+  letter-spacing: 2px;
+  background-color: #645cff;
+  
+}
+    #senha::placeholder {
+  color: #000000  ;   /* cor do texto "Your password appears here" */
+  opacity: 1;       /* sem isso o navegador deixa mais apagado */
+}
+    #senha {
+  border: none;
+  outline: none;
+  border-radius: 10px;   /* cantos arredondados */
+
+}
+    #gerador h1 {
+  font-size: 60px; /*tamanho da fonte do inicio do gerador*/
+}
+    .rodape {
+  padding: 60px 20px 30px;
+  text-align: center;
+  color: #dbe7ff;
+  background: linear-gradient(180deg, #001a66, #000d33);
+}
+
+.rodape-marca {
+  margin: 0 0 8px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 36px;
+  color: #bfe0ff;
+  text-shadow: 0 0 18px rgba(110, 193, 255, 0.8);
+}
+
+.rodape p { margin: 0 0 20px; }
+
+.rodape-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-bottom: 30px;
+}
+
+.rodape a {
+  color: #6ec1ff;
+  text-decoration: none;
+}
+.rodape a:hover { text-decoration: underline; }
+.rodape {
+  padding: 60px 20px 30px;
+  text-align: center;
+  color: #dbe7ff;
+  background: linear-gradient(180deg, #001a66, #000d33);
+  border-top: 5px solid #6ec1ff;   /* linha entre o gerador e o rodapé */
+}
+
+/* parte de baixo, separada pela linha */
+.rodape-fim {
+  max-width: 800px;
+  margin: 0 auto;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);   /* a linha divisória */
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.aviso-beta {
+  color: red;
+}
+
+.rodape-fim small { opacity: 0.7; }
+.rodape {
+  position: relative;
+  overflow: hidden;
+}
+    .estrela {
+  position: absolute;
+  left: clamp(20px, 5vw, 80px);
+  bottom: 30px;
+  width: 200px;
+  height: 200px;
+  background: #1e90d6;
+  clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+  transform: rotate(-18deg);
+  opacity: 0.9;
+  pointer-events: none;
+}
+    .gerador {
+  max-width: 600px;
+  margin: 30px auto 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+  </style>
+</head>
+
+<body>
+
+  <header class="hero" id="inicio">
+    <div class="conteudo">
+
+      <div class="selos">
+        <span class="selo">SITE BY: QJgames</span>
+      </div>
+
+      <h1 class="letreiro">
+        CREATE YOUR STRONG PASSWORDS HERE WITH ASTRO'S PASSWORDS<br>
+       
+      </h1>
+<div class="aviso-beta">
+  ⚠️ Warning: this site is still in beta and may contain errors, bugs, or missing styles and features. Updates coming soon!
+</div>
+    </div>
+  </header>
+<section class="bloco" id="gerador">
+  <h1>Generate your strong password</h1>
+
+  <div class="gerador">
+    <input type="text" id="senha" readonly placeholder="here's your password">
+
+    <label class="tamanho">
+      Length: <strong id="valorTamanho">16</strong> characters
+      <input type="range" id="tamanho" min="6" max="32" value="16">
+    </label>
+
+    <label><input type="checkbox" id="simbolos" checked> Include symbols (!@#$)</label>
+
+    <button id="gerar">Generate password</button>
+    <button id="copiar">Copy</button>
+  </div>
+</section>
+<script>
+  const campo = document.getElementById("senha");
+  const tamanho = document.getElementById("tamanho");
+  const valorTamanho = document.getElementById("valorTamanho");
+
+  // atualiza o número quando a pessoa mexe no controle
+  tamanho.addEventListener("input", () => {
+    valorTamanho.textContent = tamanho.value;
+  });
+
+  function gerarSenha() {
+    let caracteres = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+    if (document.getElementById("simbolos").checked) {
+      caracteres += "!@#$%&*?";
+    }
+
+    const n = Number(tamanho.value);
+    const sorteio = new Uint32Array(n);
+    crypto.getRandomValues(sorteio);
+
+    let senha = "";
+    for (let i = 0; i < n; i++) {
+      senha += caracteres[sorteio[i] % caracteres.length];
+    }
+    campo.value = senha;
+  }
+
+  document.getElementById("gerar").addEventListener("click", gerarSenha);
+
+  document.getElementById("copiar").addEventListener("click", () => {
+    if (!campo.value) return;
+    navigator.clipboard.writeText(campo.value);
+    alert("Password copied!!");
+  });
+</script> 
+<footer class="rodape">
+  <div class="estrela"></div>
+
+  <h3 class="rodape-marca">astro's password</h3>
+  <p>Create strong passwords, stay safe online.</p>
+
+  <div class="rodape-links">
+    <a href="#inicio">Home</a>
+    <a href="#gerador">Generator</a>
+    <a href="https://www.youtube.com/@QJgames" target="_blank" rel="noopener">my youtube channel :3</a>
+    <a href="https://github.com/QJgames361?tab=repositories" target="_blank" rel="noopener">my GitHub projects :p</a>
+  </div>
+
+  <div class="rodape-fim">
+    <small>Site by: QJGames</small>
+    <small>© 2026 Astro's Password. All rights reserved.</small>
+  </div>
+</footer>
+</body>
+</html>
